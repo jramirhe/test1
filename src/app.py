@@ -111,9 +111,7 @@ def signup_for_activity(activity_name: str, email: str):
     # Validate email format (basic check)
     if "@" not in email or "." not in email.split("@")[-1]:
         raise HTTPException(status_code=400, detail="Invalid email format")
-    # Validate email domain
-    if not email.endswith("@mergington.edu"):
-        raise HTTPException(status_code=400, detail="Email must be from mergington.edu")
+
     # Validate email is not empty
     if not email.strip():
         raise HTTPException(status_code=400, detail="Email cannot be empty")

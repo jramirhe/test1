@@ -13,18 +13,41 @@ document.addEventListener("DOMContentLoaded", () => {
       // Clear loading message
       activitiesList.innerHTML = "";
 
+      // Limpiar opciones previas del select, dejando solo la opción por defecto
+      activitySelect.innerHTML = '<option value="">-- Select an activity --</option>';
+
       // Populate activities list
       Object.entries(activities).forEach(([name, details]) => {
         const activityCard = document.createElement("div");
         activityCard.className = "activity-card";
 
-        const spotsLeft = details.max_participants - details.participants.length;
+        const spotsLeft = details.max_participants - (details.participants ? details.participants.length : 0);
+
+        // Depuración: muestra los detalles de la actividad en consola
+        console.log('Detalles de la actividad:', details);
+
+        // Usa el nombre correcto de la propiedad de participantes
+        const participantsArr = details.participants || details.participant_list || [];
+
+        let participantsHTML = `
+          <div class="participants-section">
+            <strong>Participants:</strong>
+            ${
+              participantsArr.length > 0
+                ? `<ul class="participants-list">
+                    ${participantsArr.map(p => `<li>${p}</li>`).join("")}
+                  </ul>`
+                : `<div class="no-participants"><em>No participants yet.</em></div>`
+            }
+          </div>
+        `;
 
         activityCard.innerHTML = `
           <h4>${name}</h4>
           <p>${details.description}</p>
           <p><strong>Schedule:</strong> ${details.schedule}</p>
           <p><strong>Availability:</strong> ${spotsLeft} spots left</p>
+          ${participantsHTML}
         `;
 
         activitiesList.appendChild(activityCard);
